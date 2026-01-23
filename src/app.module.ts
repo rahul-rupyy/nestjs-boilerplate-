@@ -8,8 +8,8 @@ import { APP_GUARD } from '@nestjs/core';
   imports: [
     // 10 requests per minute 
     ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 10,
+      ttl: Number(process.env.ttl),
+      limit: Number(process.env.limit),
     }]),],
   controllers: [AppController],
   providers: [AppService,
